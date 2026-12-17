@@ -1,0 +1,10 @@
+langchain>=1,<2
+langchain-google-genai
+langchain-mcp-adapters
+mcp>=1.9,<2
+chromadb>=1
+psycopg[binary]
+
+gTTS
+streamlit>=1.40
+tokenizers==0.21.4

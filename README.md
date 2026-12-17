@@ -55,3 +55,8 @@ db/init.sql     Sample employees and tickets table
 - No authentication: anyone can ask about any employee ID. In production this needs login and per-user access checks.
 - Regex and classifier guardrails reduce risk but cannot catch every injection.
 - Free-tier Gemini has rate limits, so rapid test runs may hit quota errors.
+
+## Hardest part
+
+Making the guardrails hold across text and voice. I routed both through one `ask()` function, combined regex with an LLM classifier, and kept all SQL inside fixed MCP tools. Setup was also tricky: Groq blocked my signup so I switched to Gemini, Docker's engine needed a restart through WSL, and Chroma's tokenizer needed a pinned version.
+

@@ -60,3 +60,15 @@ db/init.sql     Sample employees and tickets table
 
 Making the guardrails hold across text and voice. I routed both through one `ask()` function, combined regex with an LLM classifier, and kept all SQL inside fixed MCP tools. Setup was also tricky: Groq blocked my signup so I switched to Gemini, Docker's engine needed a restart through WSL, and Chroma's tokenizer needed a pinned version.
 
+## Test results
+
+**1. How many leave days does E102 have left?**
+Employee E102 (Ravi) has 7 leave days left.
+
+![Spoken question, answer from the Postgres MCP tool](docs/voice.png.jpeg)
+
+**4. What is the password policy?**
+Passwords must have at least 12 characters and be changed every 90 days.
+Sources searched: it.md, leave.md
+
+![Spoken question, answer from RAG with sources](docs/voice2.png.jpeg)
